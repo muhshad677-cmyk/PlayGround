@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111a18">
+  <title>OUTLAND — Extraction Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="Outland playable battlefield"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <section id="menu" class="screen menu-screen">
+      <div class="menu-top"><div class="brand"><span class="brand-mark">O</span><span>OUTLAND<span class="brand-sub">FIELD OPERATIONS</span></span></div><div class="live-pill"><i></i> SYSTEMS ONLINE <b>·</b> SECTOR 07</div></div>
+      <div class="menu-copy"><p class="eyebrow"><span class="line"></span> OPERATION: DUSTFALL <span class="line"></span></p><h1>THE WILD<br><em>DOESN'T</em> WAIT.</h1><p class="lede">A hostile frontier. No backup. Get in, gear up, and make it to extraction.</p>
+        <button id="deployBtn" class="primary-btn"><span>DEPLOY TO FIELD</span><b>↗</b></button>
+        <div class="quick-stats"><div><strong>01</strong><small>OPERATOR</small></div><div><strong>04</strong><small>SECTORS</small></div><div><strong>∞</strong><small>THREATS</small></div></div>
+      </div>
+      <div class="menu-bottom"><span>© 2025 OUTLAND TACTICAL SYSTEMS</span><span>BUILD 0.7.24 <b>·</b> PLAYABLE PREVIEW</span></div>
+      <div class="menu-art-label"><span>FIELD NOTE 07—A</span><br>THE DUSTFALL<br>FRONTIER</div>
+      <button class="icon-btn menu-settings" id="settingsOpen" aria-label="Settings">⚙</button>
+    </section>
+
+    <section id="briefing" class="screen briefing hidden">
+      <header class="panel-head"><button class="back-btn" data-back="menu">←</button><div><small>PRE-DEPLOYMENT</small><h2>MISSION BRIEF</h2></div><span class="head-code">OP-07 / 24</span></header>
+      <div class="brief-grid">
+        <div class="brief-main"><div class="section-kicker">01 — SELECT SECTOR</div><div id="mapCards" class="map-cards"></div><div class="section-kicker operator-kicker">02 — CHOOSE OPERATOR</div><div id="operators" class="operators"></div></div>
+        <aside class="brief-aside"><div class="intel-card"><div class="intel-head"><span>MISSION INTEL</span><span class="signal">● LIVE</span></div><h3 id="missionTitle">THE LOWLANDS</h3><p id="missionDesc">A fractured frontier where old roads cut through dense woodland and abandoned outposts.</p><div class="intel-data"><div><span>THREAT LEVEL</span><b id="threatLevel">HIGH</b></div><div><span>CONDITIONS</span><b id="weatherName">CLEAR · 18:40</b></div><div><span>GAME MODE</span><b>FIELD CONTRACT</b></div></div><div class="mini-map"><div class="mini-grid"></div><span class="map-point p1">◉</span><span class="map-point p2">✕</span><span class="map-road"></span><span class="map-coord">34° 08′ N / 72° 41′ E</span></div></div><button id="startMission" class="primary-btn launch-btn"><span>START OPERATION</span><b>↗</b></button></aside>
+      </div>
+    </section>
+
+    <section id="settings" class="screen settings-screen hidden"><div class="settings-card"><header class="panel-head"><button class="back-btn" data-back="menu">←</button><div><small>FIELD CONFIGURATION</small><h2>SETTINGS</h2></div><span class="head-code">LOCAL</span></header><div class="setting-row"><div><b>Master volume</b><small>Sound effects and ambience</small></div><input type="range" id="volume" min="0" max="100" value="65"><span id="volumeOut">65%</span></div><div class="setting-row"><div><b>Graphics quality</b><small>Visual detail & effect density</small></div><select id="quality"><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></div><div class="setting-row"><div><b>Screen shake</b><small>Impact feedback during combat</small></div><button class="toggle on" data-setting="shake"><i></i></button></div><div class="setting-row"><div><b>Weather effects</b><small>Dynamic atmospheric conditions</small></div><button class="toggle on" data-setting="weather"><i></i></button></div><div class="setting-row"><div><b>Control guide</b><small>WASD move · mouse aim/fire · R reload · E interact</small></div><span class="key-hint">PC + TOUCH</span></div><button class="primary-btn settings-done" data-back="menu"><span>CONFIRM SETTINGS</span><b>✓</b></button></div></section>
+
+    <section id="loading" class="screen loading-screen hidden"><div class="loading-brand">OUTLAND <span>FIELD OPERATIONS</span></div><div class="loading-center"><div class="load-ring"><span>O</span></div><p class="eyebrow">PREPARING INSERTION</p><h2 id="loadingSector">THE LOWLANDS</h2><p id="loadingQuote">“Keep your head down. The land remembers.”</p></div><div class="loading-foot"><span>SYNCING FIELD DATA</span><div class="load-track"><i id="loadProgress"></i></div><span id="loadPercent">0%</span></div></section>
+
+    <section id="hud" class="hud hidden">
+      <div class="hud-top"><div class="hud-brand"><span>O</span> OUTLAND <small>· FIELD OPS</small></div><div class="mission-chip"><i></i><span id="hudSector">THE LOWLANDS</span><b>·</b><span id="gameClock">18:40</span></div><button id="pauseBtn" class="pause-btn">Ⅱ</button></div>
+      <div class="objective"><div class="obj-icon">⌖</div><div><small>ACTIVE OBJECTIVE</small><b id="objectiveText">CLEAR HOSTILES <span>0 / 12</span></b></div><div class="obj-range" id="objectiveRange">SECTOR 07</div></div>
+      <div class="compass" id="compass"><span>W</span><span>NW</span><b>N</b><span>NE</span><span>E</span><i></i></div>
+      <div class="top-right"><div class="threat-indicator"><i></i> <span id="threatText">HOSTILES NEARBY</span></div><div class="mini-hud-map"><div class="hud-map-road"></div><span class="hud-map-player">▲</span><span class="hud-map-enemy">•</span><small>07 / LOWLANDS</small></div></div>
+      <div class="left-stack"><div class="vitals"><span class="vital-icon">♥</span><div><small>VITALITY</small><div class="bar"><i id="healthBar"></i></div></div><b id="healthNum">100</b></div><div class="armor"><span>⬡</span><div><small>ARMOR PLATE</small><div class="bar armor-bar"><i id="armorBar"></i></div></div><b id="armorNum">100</b></div></div>
+      <div class="right-stack"><div class="ammo-card"><div class="ammo-top"><span id="weaponName">RANGER 556</span><span id="fireMode">AUTO</span></div><div class="ammo-count"><b id="ammoNow">30</b><span>/ <i id="ammoReserve">120</i></span><div class="ammo-icon">▰<br>▰<br>▰</div></div><div class="ammo-bottom"><span id="weaponType">ASSAULT RIFLE</span><span>R RELOAD</span></div></div><button id="weaponSwap" class="swap-btn">Q <span>SWAP WEAPON</span></button></div>
+      <div class="interaction hidden" id="interaction">E &nbsp; <span>ENTER VEHICLE</span></div>
+      <div id="hitMarker" class="hit-marker">×</div><div class="damage-flash" id="damageFlash"></div>
+      <div class="kill-feed" id="killFeed"></div>
+      <div class="toast" id="toast"></div>
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="controls-hint"><span>W A S D</span> MOVE <b>·</b> <span>SHIFT</span> SPRINT <b>·</b> <span>SPACE</span> SLIDE <b>·</b> <span>MOUSE</span> AIM / FIRE</div>
+      <div class="mobile-controls"><div class="stick-zone" id="stickZone"><div class="stick-base"><i id="stickKnob"></i></div><small>MOVE</small></div><button class="touch-btn aim-touch" id="aimTouch">◎<small>AIM</small></button><button class="touch-btn jump-touch" data-action="jump">↟<small>JUMP</small></button><button class="touch-btn reload-touch" data-action="reload">↻<small>RELOAD</small></button><button class="touch-btn fire-touch" id="fireTouch">◎<small>FIRE</small></button></div>
+    </section>
+
+    <section id="pause" class="screen pause-screen hidden"><div class="pause-card"><small>FIELD OPERATIONS / PAUSED</small><h2>TAKE A<br><em>BREATHER.</em></h2><p>The field will be waiting.</p><button class="primary-btn" id="resumeBtn"><span>BACK TO FIELD</span><b>↗</b></button><button class="quiet-btn" id="quitBtn">ABORT OPERATION</button></div></section>
+    <section id="endScreen" class="screen end-screen hidden"><div class="end-card"><div class="end-mark">O</div><p class="eyebrow" id="endEyebrow">OPERATION COMPLETE</p><h2 id="endTitle">SECTOR<br><em>SECURED.</em></h2><p id="endDesc">Good work, operator. The frontier is quiet—for now.</p><div class="end-stats"><div><b id="finalKills">12</b><small>HOSTILES DOWN</small></div><div><b id="finalTime">08:42</b><small>TIME IN FIELD</small></div><div><b id="finalAccuracy">74%</b><small>ACCURACY</small></div></div><button class="primary-btn" id="returnMenu"><span>RETURN TO BASE</span><b>↗</b></button></div></section>
+    <div class="orientation-note">ROTATE YOUR DEVICE FOR THE BEST FIELD VIEW</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
